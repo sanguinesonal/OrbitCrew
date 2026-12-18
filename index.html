@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Crew · Agile practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172842;font:16px/1.5 system-ui}main{max-width:940px;margin:auto;padding:24px 18px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:22px}strong{font-size:21px;letter-spacing:-.6px}small,label{font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}button{cursor:pointer;color:inherit;background:white;border:1px solid #cdd3d9;border-radius:14px;padding:16px;font:inherit;text-align:left;transition:.15s}button:hover{border-color:#3864bd;transform:translateY(-2px)}button:focus-visible{outline:3px solid #f59c48}header button{background:none;border:0;padding:6px;font-size:14px}.sky{background:radial-gradient(circle at 85% 100%,#42448c,transparent 45%),#142342;border-radius:24px;padding:32px;color:white;position:relative;overflow:hidden}.sky small{color:#92ead4}.sky p,h1{max-width:65%;position:relative;margin:8px 0}h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-1.5px}svg{position:absolute;right:1%;top:0;height:100%;width:33%}nav{display:flex;gap:6px;margin:24px 0}nav span{flex:1;border-top:5px solid #d8dae0;padding-top:7px;font-size:13px;color:#596478}.done{border-color:#229580}.active{border-color:#5052c7;color:#4547ba;font-weight:bold}h2{letter-spacing:-.7px;margin:14px 0 4px}p{margin:4px 0 18px}.choices{display:grid;gap:10px}.choices button{display:flex;gap:14px;align-items:center;width:100%}i{font: bold 15px monospace;background:#eef0fc;color:#484ab6;border-radius:10px;padding:10px;min-width:38px;text-align:center}.picked,.correct{background:#e3f6ee;border-color:#208365}.wrong{background:#fff0dd;border-color:#cd8240}.points{margin-left:auto;white-space:nowrap;font-weight:bold}.next{background:#4246b7;color:white;font-weight:bold;padding:12px 22px;border:none}footer{margin:18px 0;flex-wrap:wrap}aside{padding:16px 20px;border-radius:14px;background:#e4e7fa;margin-top:16px}aside p{margin:5px 0}#status{font-weight:600}details{margin:26px 0;color:#526076;font-size:14px}summary{cursor:pointer}li{margin:8px 0}@media(max-width:600px){.sky{padding:20px}.sky p{max-width:100%}svg{height:90px}nav span{font-size:11px}button{padding:12px}header small{display:none}}
+</style>
+<main><header><strong>🪐 Orbit Crew</strong><small>Agile practice / 3 min</small><button onclick="restart()">↻ Restart</button></header>
+<section class="sky"><svg viewBox="0 0 300 200" aria-hidden="true">
+<g fill="#ffdf92"><path id="star" d="M40 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><use href="#star" x="195" y="95"/><circle cx="92" cy="158" r="3"/><circle cx="236" cy="29" r="3"/><circle cx="21" cy="110" r="2"/></g>
+<g transform="rotate(-22 150 100)"><ellipse cx="150" cy="100" rx="128" ry="25" stroke="#93ecd9" stroke-width="10" fill="none"/><clipPath id="disc"><circle cx="150" cy="100" r="69"/></clipPath><g clip-path="url(#disc)"><circle cx="150" cy="100" r="69" fill="#ffb367"/><path d="M66 58Q136 90 228 58M66 131Q150 161 236 123" stroke="#f37e61" stroke-width="23" fill="none"/><circle cx="135" cy="83" r="69" fill="#ffdb8a" opacity=".3"/></g><path d="M22 100a128 25 0 0 0 256 0" fill="none" stroke="#93ecd9" stroke-width="10"/></g></svg>
+<small>Mission 01 / Lunar rescue</small><h1>Bring the crew home</h1><p>Build a rescue app that helps pilots find stranded astronauts and confirm pickup.</p></section>
+<nav id="track"></nav><section id="play" aria-live="polite"></section>
+<details><summary>New to Agile? Open the field guide</summary><ul><li>Agile teams deliver useful work in small steps and learn from feedback.</li><li>PI Planning is a SAFe event where teams agree on objectives, dependencies and risks for a Planning Interval spanning several iterations. This game simulates one decision from that event.</li><li>Scrum teams work in short Sprints. Developers plan how to reach a Sprint Goal and adapt their plan daily.</li><li>Story points estimate relative effort and complexity. This crew uses past work to forecast capacity. Scrum does not require points.</li><li>The Sprint Review explores the product with stakeholders. The Retrospective focuses on improving how the team works.</li></ul></details></main>
+<script>
+const rounds=[
+['PI planning','Coordinate two teams','Your map needs a location feed from Comms. They expect to finish in Sprint 2, but your team planned integration in Sprint 1. What do you do?',['Keep both plans and check the feed on the last day.','Agree on sample data for Sprint 1 and a shared integration test in Sprint 2.','Move integration to Sprint 2 without checking when the feed will be ready.'],1,'Make dependencies visible. Both teams need to agree on timing and how to test the handoff. Sample data lets map work start early.'],
+['Sprint plan','Pack your first Sprint','Sprint Goal — Let pilots see a distress signal on a map using sample data. Select stories within your 8-point forecast.',['Plot a signal on the map','Add pilot profile badges','Create sample distress signals','Build pickup confirmation'],0,'The sample signals and map deliver the goal together. Pickup matters later in the mission. A forecast helps the team choose a realistic amount of work.'],
+['Daily Scrum','The map is blank','Halfway through the Sprint, a developer discovers that the sample coordinates are reversed. What should the developers do at the Daily Scrum?',['Agree who will pair up after the meeting to fix the coordinates and test the map.','Give individual status reports and wait for assignments.','Start the profile badges while the map is blocked.'],0,'Developers inspect progress toward the Sprint Goal and adapt their plan. A short follow-up keeps detailed debugging outside the Daily Scrum.'],
+['Review','A pilot tries the map','The signal now appears. During the Sprint Review a pilot says it looks identical to a fuel station. What happens next?',['Record the feature as done and end the meeting.','Promise a full redesign in the next Sprint.','Ask the pilot to show where confusion occurs and discuss a backlog change with the Product Owner.'],2,'The Sprint Review is a working session. Feedback helps the team and stakeholders decide what to do next. The Product Owner orders the backlog.'],
+['Retro','Improve the next Sprint','The team lost two days because nobody checked the coordinate format early. Which experiment should the crew try?',['Ask everyone to be more careful.','Pair with Comms to test one real coordinate on day one, then check time lost at the next retro.','Add a second daily status meeting.'],1,'A retrospective turns experience into an improvement the team can test. A specific action and a measure make it easier to learn.']
+]
+const play=document.querySelector('#play'),track=document.querySelector('#track'),cost=[5,2,3,5]
+let step,results,selected,locked
+function restart(){step=0;results=[];render()}
+function render(){
+locked=false;selected=new Set()
+track.innerHTML=rounds.map(([name],i)=>'<span class="'+(i<step?'done':i===step?'active':'')+'">'+(i<step?'✓ ':i+1+'. ')+name+'</span>').join('')
+if(step===5){
+play.innerHTML='<h2>First Sprint complete · '+results.filter(Boolean).length+'/5</h2><p>The crew has a working map prototype. Next up are live coordinates and pickup confirmation.</p>'+rounds.map((r,i)=>'<details><summary>'+(results[i]?'✓ ':'Revisit · ')+r[0]+'</summary>'+r[5]+'</details>').join('')+'<button class="next" onclick="restart()">Play again ↻</button>';return}
+let [,title,question,options]=rounds[step]
+play.innerHTML='<h2>'+title+'</h2><p>'+question+'</p><div class="choices">'+options.map((o,i)=>'<button onclick="choose('+i+')" '+(step===1?'aria-pressed="false"':'')+'><i>'+String.fromCharCode(65+i)+'</i>'+o+(step===1?'<span class="points">'+cost[i]+' pts</span>':'')+'</button>').join('')+'</div><div id="feedback"></div><footer>'+(step===1?'<span id="status">0 / 8 points</span><button class="next" onclick="checkPlan()">Check plan →</button>':'')+'</footer>'
+}
+function choose(i){
+if(locked)return
+if(step!==1)return finish(i===rounds[step][4],i)
+selected.has(i)?selected.delete(i):selected.add(i)
+let b=play.querySelectorAll('.choices button')[i]
+b.classList.toggle('picked');b.setAttribute('aria-pressed',selected.has(i))
+let sum=[...selected].reduce((n,j)=>n+cost[j],0)
+document.querySelector('#status').textContent=sum+' / 8 points'+(sum>8?' · Over by '+(sum-8):'')
+}
+function checkPlan(){finish(selected.size===2&&selected.has(0)&&selected.has(2))}
+function finish(ok,index){
+if(locked)return
+locked=true;results.push(ok)
+play.querySelectorAll('.choices button').forEach((b,i)=>{
+b.disabled=true
+let good=step===1?[0,2].includes(i):i===rounds[step][4]
+b.className=good?'correct':(selected.has(i)||index===i)?'wrong':''
+if(good)b.querySelector('i').textContent='✓'
+})
+document.querySelector('#feedback').innerHTML='<aside><b>'+(ok?'Good call!':step===1?'Try the two checked stories for 8 points.':'The checked option works better here.')+'</b><p>'+rounds[step][5]+'</p></aside>'
+play.querySelector('footer').innerHTML='<span>'+results.filter(Boolean).length+' / 5 stars earned</span><button class="next" onclick="step++;render()">'+(step===4?'See results':'Continue')+' →</button>'
+play.querySelector('footer button').focus()
+}
+restart()
+</script></html>
