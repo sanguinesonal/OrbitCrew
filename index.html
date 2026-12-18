@@ -1,57 +1,123 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit Crew · Agile practice</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Crew • Rescue Run</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172842;font:16px/1.5 system-ui}main{max-width:940px;margin:auto;padding:24px 18px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:22px}strong{font-size:21px;letter-spacing:-.6px}small,label{font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}button{cursor:pointer;color:inherit;background:white;border:1px solid #cdd3d9;border-radius:14px;padding:16px;font:inherit;text-align:left;transition:.15s}button:hover{border-color:#3864bd;transform:translateY(-2px)}button:focus-visible{outline:3px solid #f59c48}header button{background:none;border:0;padding:6px;font-size:14px}.sky{background:radial-gradient(circle at 85% 100%,#42448c,transparent 45%),#142342;border-radius:24px;padding:32px;color:white;position:relative;overflow:hidden}.sky small{color:#92ead4}.sky p,h1{max-width:65%;position:relative;margin:8px 0}h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-1.5px}svg{position:absolute;right:1%;top:0;height:100%;width:33%}nav{display:flex;gap:6px;margin:24px 0}nav span{flex:1;border-top:5px solid #d8dae0;padding-top:7px;font-size:13px;color:#596478}.done{border-color:#229580}.active{border-color:#5052c7;color:#4547ba;font-weight:bold}h2{letter-spacing:-.7px;margin:14px 0 4px}p{margin:4px 0 18px}.choices{display:grid;gap:10px}.choices button{display:flex;gap:14px;align-items:center;width:100%}i{font: bold 15px monospace;background:#eef0fc;color:#484ab6;border-radius:10px;padding:10px;min-width:38px;text-align:center}.picked,.correct{background:#e3f6ee;border-color:#208365}.wrong{background:#fff0dd;border-color:#cd8240}.points{margin-left:auto;white-space:nowrap;font-weight:bold}.next{background:#4246b7;color:white;font-weight:bold;padding:12px 22px;border:none}footer{margin:18px 0;flex-wrap:wrap}aside{padding:16px 20px;border-radius:14px;background:#e4e7fa;margin-top:16px}aside p{margin:5px 0}#status{font-weight:600}details{margin:26px 0;color:#526076;font-size:14px}summary{cursor:pointer}li{margin:8px 0}@media(max-width:600px){.sky{padding:20px}.sky p{max-width:100%}svg{height:90px}nav span{font-size:11px}button{padding:12px}header small{display:none}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24204b,#080919 75%);min-height:100vh;color:#faf6ff;font:16px/1.45 Consolas,monospace}main{max-width:980px;margin:auto;padding:20px 14px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:16px}strong,h1{font:1000 italic 32px/1 Arial,sans-serif;letter-spacing:-1px}em,b{color:#5cfad5}small{color:#bbb9dc;letter-spacing:1px}button{font:inherit;font-weight:bold;border:1px solid #565783;border-radius:7px;background:#222449;color:white;padding:10px 15px;cursor:pointer}button:hover,button:focus-visible,[aria-pressed=true]{border-color:#5cfad5;color:#5cfad5;background:#193944}button:disabled{opacity:.45;cursor:default}.go{background:#ffce58;color:#211532;border:0;box-shadow:0 4px #b45b41;padding:12px 22px}.bar{background:#191933;padding:10px 15px;border-radius:12px 12px 0 0}.screen{position:relative;border:2px solid #494877;border-radius:14px;overflow:hidden;background:#080d26;box-shadow:0 18px 60px #0005}canvas{display:block;width:100%;touch-action:none;image-rendering:pixelated}article{position:absolute;inset:54px 0 0;display:flex;align-items:center;padding:2.5%;background:linear-gradient(90deg,#090c25fa 8%,#090c25dc 48%,transparent 83%)}article[hidden]{display:none}section{max-width:535px}h1{font-size:clamp(32px,4.5vw,60px);text-shadow:3px 4px #643caa;margin:12px 0}p{margin:12px 0 20px;color:#e1def9}.options{display:grid;gap:8px}.options button{text-align:left}footer{color:#b7b6d6;margin:15px 0;font-size:14px}#msg{color:#ffda75;min-height:26px;margin:10px 0}#pause{padding:5px 12px}details{color:#aaaad0;font-size:14px}summary{cursor:pointer} @media(max-width:900px){main{padding:8px}article{position:relative;inset:auto;background:#10112c;padding:18px}body.menu canvas{height:120px;object-fit:cover;object-position:right center}.bar{font-size:13px}header small{display:none}strong{font-size:25px}footer{font-size:12px}button{font-size:14px}}
 </style>
-<main><header><strong>🪐 Orbit Crew</strong><small>Agile practice / 3 min</small><button onclick="restart()">↻ Restart</button></header>
-<section class="sky"><svg viewBox="0 0 300 200" aria-hidden="true">
-<g fill="#ffdf92"><path id="star" d="M40 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><use href="#star" x="195" y="95"/><circle cx="92" cy="158" r="3"/><circle cx="236" cy="29" r="3"/><circle cx="21" cy="110" r="2"/></g>
-<g transform="rotate(-22 150 100)"><ellipse cx="150" cy="100" rx="128" ry="25" stroke="#93ecd9" stroke-width="10" fill="none"/><clipPath id="disc"><circle cx="150" cy="100" r="69"/></clipPath><g clip-path="url(#disc)"><circle cx="150" cy="100" r="69" fill="#ffb367"/><path d="M66 58Q136 90 228 58M66 131Q150 161 236 123" stroke="#f37e61" stroke-width="23" fill="none"/><circle cx="135" cy="83" r="69" fill="#ffdb8a" opacity=".3"/></g><path d="M22 100a128 25 0 0 0 256 0" fill="none" stroke="#93ecd9" stroke-width="10"/></g></svg>
-<small>Mission 01 / Lunar rescue</small><h1>Bring the crew home</h1><p>Build a rescue app that helps pilots find stranded astronauts and confirm pickup.</p></section>
-<nav id="track"></nav><section id="play" aria-live="polite"></section>
-<details><summary>New to Agile? Open the field guide</summary><ul><li>Agile teams deliver useful work in small steps and learn from feedback.</li><li>PI Planning is a SAFe event where teams agree on objectives, dependencies and risks for a Planning Interval spanning several iterations. This game simulates one decision from that event.</li><li>Scrum teams work in short Sprints. Developers plan how to reach a Sprint Goal and adapt their plan daily.</li><li>Story points estimate relative effort and complexity. This crew uses past work to forecast capacity. Scrum does not require points.</li><li>The Sprint Review explores the product with stakeholders. The Retrospective focuses on improving how the team works.</li></ul></details></main>
+<main><header><strong>ORBIT <em>CREW</em></strong><small>AGILE ARCADE &nbsp; / &nbsp; 01</small><button id="reset">Restart</button></header>
+<div class="screen"><div class="bar"><span id="hud"></span><button id="pause">Ⅱ Pause</button></div>
+<canvas width="480" height="270" aria-label="Fly the ship to collect matching supply pods and avoid asteroids"></canvas>
+<article><section></section></article></div>
+<div id="msg" role="status"></div>
+<footer><span>↑ ↓ ← → Move &nbsp; · &nbsp; Space fire &nbsp; · &nbsp; P pause</span><span>Touch or mouse · Drag to fly & fire</span></footer>
+<details><summary>How does this teach Agile?</summary><p>PI Planning in SAFe aligns teams around shared objectives, dependencies and risks. Here you negotiate one handoff with Comms. Each flight represents a Scrum Sprint. Pick work within a forecast, adapt at the Daily Scrum, inspect the result with a pilot at Review and improve your process at the Retrospective. Story points estimate effort. The six-point limit and flying challenges are game rules.</p></details></main>
 <script>
-const rounds=[
-['PI planning','Coordinate two teams','Your map needs a location feed from Comms. They expect to finish in Sprint 2, but your team planned integration in Sprint 1. What do you do?',['Keep both plans and check the feed on the last day.','Agree on sample data for Sprint 1 and a shared integration test in Sprint 2.','Move integration to Sprint 2 without checking when the feed will be ready.'],1,'Make dependencies visible. Both teams need to agree on timing and how to test the handoff. Sample data lets map work start early.'],
-['Sprint plan','Pack your first Sprint','Sprint Goal — Let pilots see a distress signal on a map using sample data. Select stories within your 8-point forecast.',['Plot a signal on the map','Add pilot profile badges','Create sample distress signals','Build pickup confirmation'],0,'The sample signals and map deliver the goal together. Pickup matters later in the mission. A forecast helps the team choose a realistic amount of work.'],
-['Daily Scrum','The map is blank','Halfway through the Sprint, a developer discovers that the sample coordinates are reversed. What should the developers do at the Daily Scrum?',['Agree who will pair up after the meeting to fix the coordinates and test the map.','Give individual status reports and wait for assignments.','Start the profile badges while the map is blocked.'],0,'Developers inspect progress toward the Sprint Goal and adapt their plan. A short follow-up keeps detailed debugging outside the Daily Scrum.'],
-['Review','A pilot tries the map','The signal now appears. During the Sprint Review a pilot says it looks identical to a fuel station. What happens next?',['Record the feature as done and end the meeting.','Promise a full redesign in the next Sprint.','Ask the pilot to show where confusion occurs and discuss a backlog change with the Product Owner.'],2,'The Sprint Review is a working session. Feedback helps the team and stakeholders decide what to do next. The Product Owner orders the backlog.'],
-['Retro','Improve the next Sprint','The team lost two days because nobody checked the coordinate format early. Which experiment should the crew try?',['Ask everyone to be more careful.','Pair with Comms to test one real coordinate on day one, then check time lost at the next retro.','Add a second daily status meeting.'],1,'A retrospective turns experience into an improvement the team can test. A specific action and a measure make it easier to learn.']
-]
-const play=document.querySelector('#play'),track=document.querySelector('#track'),cost=[5,2,3,5]
-let step,results,selected,locked
-function restart(){step=0;results=[];render()}
-function render(){
-locked=false;selected=new Set()
-track.innerHTML=rounds.map(([name],i)=>'<span class="'+(i<step?'done':i===step?'active':'')+'">'+(i<step?'✓ ':i+1+'. ')+name+'</span>').join('')
-if(step===5){
-play.innerHTML='<h2>First Sprint complete · '+results.filter(Boolean).length+'/5</h2><p>The crew has a working map prototype. Next up are live coordinates and pickup confirmation.</p>'+rounds.map((r,i)=>'<details><summary>'+(results[i]?'✓ ':'Revisit · ')+r[0]+'</summary>'+r[5]+'</details>').join('')+'<button class="next" onclick="restart()">Play again ↻</button>';return}
-let [,title,question,options]=rounds[step]
-play.innerHTML='<h2>'+title+'</h2><p>'+question+'</p><div class="choices">'+options.map((o,i)=>'<button onclick="choose('+i+')" '+(step===1?'aria-pressed="false"':'')+'><i>'+String.fromCharCode(65+i)+'</i>'+o+(step===1?'<span class="points">'+cost[i]+' pts</span>':'')+'</button>').join('')+'</div><div id="feedback"></div><footer>'+(step===1?'<span id="status">0 / 8 points</span><button class="next" onclick="checkPlan()">Check plan →</button>':'')+'</footer>'
+const $=s=>document.querySelector(s),canvas=$('canvas'),c=canvas.getContext('2d'),panel=$('article'),hud=$('#hud'),msg=$('#msg'),pause=$('#pause')
+const mint='#5cfad5',gold='#ffce58',pink='#ff639b',white='#fff9eb'
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function circle(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function label(t,x,y,color){c.fillStyle=color;c.font='bold 10px monospace';c.textAlign='center';c.fillText(t,x,y)}
+const stars=Array.from({length:135},()=>[Math.random()*480,Math.random()*270,Math.random()*3+1])
+function sky(t){
+box(0,0,480,270,'#090d27')
+for(let [x,y,z] of stars)box((x+480-t*z*6%480)%480,y,z>3?2:1,1,z>2?'#c4c3ff':'#5b538e')
+c.save();c.translate(367,104);c.rotate(-.36)
+for(let i=0;i<2;i++){c.strokeStyle=i?'#af8fff':'#5842a2';c.lineWidth=i?4:12;c.beginPath();c.ellipse(0,0,103,17,0,0,7);c.stroke()}
+circle(0,0,60,'#ff936e')
+c.save();c.clip()
+for(let [y,h,color] of [[-56,13,'#ffcc78'],[-32,5,'#ffd48a'],[-18,12,'#eb627f'],[0,70,'#c14e8c'],[25,40,'#713d96'],[34,4,'#a952a9']])box(-60,y,120,h,color)
+c.restore();c.strokeStyle='#d3aaff';c.lineWidth=7;c.beginPath();c.ellipse(0,0,103,17,0,0,Math.PI);c.stroke();c.restore()
+for(let i=0;i<480;i+=4){let h=14+7*Math.sin(i/22)+5*Math.sin(i/9);box(i,270-h,4,h+1,'#353166');box(i,270-h,4,2,'#7461ac')}
 }
-function choose(i){
-if(locked)return
-if(step!==1)return finish(i===rounds[step][4],i)
-selected.has(i)?selected.delete(i):selected.add(i)
-let b=play.querySelectorAll('.choices button')[i]
-b.classList.toggle('picked');b.setAttribute('aria-pressed',selected.has(i))
-let sum=[...selected].reduce((n,j)=>n+cost[j],0)
-document.querySelector('#status').textContent=sum+' / 8 points'+(sum>8?' · Over by '+(sum-8):'')
+function ship(x,y,s,t){
+c.save();c.translate(Math.round(x),Math.round(y));c.scale(s,s)
+box(-15-Math.sin(t*36)*3,-2,11,4,gold);box(-11,-1,8,2,white)
+;['..pp........','...ppp......','....wwwbb...','..wwwwbbbb..','.ppwwwwwwwww','..wwwwwwww..','....www.....','...ppp......','..pp........'].forEach((r,j)=>[...r].forEach((v,i)=>{if(v!=='.')box(i*2-11,j*2-9,2,2,{p:pink,w:white,b:mint}[v])}));c.restore()
 }
-function checkPlan(){finish(selected.size===2&&selected.has(0)&&selected.has(2))}
-function finish(ok,index){
-if(locked)return
-locked=true;results.push(ok)
-play.querySelectorAll('.choices button').forEach((b,i)=>{
-b.disabled=true
-let good=step===1?[0,2].includes(i):i===rounds[step][4]
-b.className=good?'correct':(selected.has(i)||index===i)?'wrong':''
-if(good)b.querySelector('i').textContent='✓'
-})
-document.querySelector('#feedback').innerHTML='<aside><b>'+(ok?'Good call!':step===1?'Try the two checked stories for 8 points.':'The checked option works better here.')+'</b><p>'+rounds[step][5]+'</p></aside>'
-play.querySelector('footer').innerHTML='<span>'+results.filter(Boolean).length+' / 5 stars earned</span><button class="next" onclick="step++;render()">'+(step===4?'See results':'Continue')+' →</button>'
-play.querySelector('footer button').focus()
+let mode,round,score,hp,plan,needed,team,upgrade,x,y,time,items,shots,particles,cool,inv,next,pods,daily,startScore,startHp,target,keys=new Set()
+function status(){hud.textContent='SPRINT 0'+round+'   •   '+String(score).padStart(5,'0')+' PTS   •   '+('♥'.repeat(hp)||'0')+(mode==='fly'?'   •   '+Math.ceil(time)+'s':'');pause.disabled=!['fly','paused'].includes(mode);pause.textContent=mode==='paused'?'▶ Resume':'Ⅱ Pause'}
+function menu(tag,title,copy,choices){
+mode='menu';keys.clear();target=null;panel.hidden=false;document.body.className='menu';msg.textContent='';status()
+$('section').innerHTML='<b>'+tag+'</b><h1>'+title+'</h1><p>'+copy+'</p><div class="options"></div>'
+for(let [text,fn] of choices){let btn=document.createElement('button');btn.textContent=text;btn.onclick=fn;$('.options').append(btn)}
+if(choices.length===1)$('.options button').className='go'
 }
-restart()
+function reset(){round=1;score=0;hp=3;upgrade='';team=false;menu('★ LUNAR RESCUE','RESCUE<br><em>RUN</em>','Two Sprints. One stranded crew. Fly through the asteroid belt, collect story pods and build a rescue system before time runs out.',[['▶  Start mission',pi]])}
+function pi(){menu('01 / PI PLANNING','Link up','Comms can deliver a live signal in Sprint 2. Your team needs coordinates now to build the map. How will you handle the dependency?',[['Agree on sample data now + a live test later',()=>planning(true)],['Wait for the live feed and start late',()=>planning(false)]])}
+const names=[['MAP','DATA','BADGE'],['LIVE','PICKUP','BADGE']]
+function planning(sync=team){
+team=sync;plan=[]
+let a=names[round-1]
+menu('SPRINT '+round+' / PLANNING','Pack the ship',round===1?(team?'Handoff agreed.':'Waiting costs 6 seconds.')+' Goal: plot sample data on a map. Choose up to 6 points.':'Goal: confirm pickup using the live feed. Choose up to 6 points.',[...a.map((n,i)=>[n+'   /   '+[4,2,2][i]+' pts',()=>pick(i)]),['Launch',launch]])
+pick(-1)
+}
+function pick(i){
+if(i>=0)plan=plan.includes(i)?plan.filter(j=>j!==i):[...plan,i]
+let sum=plan.reduce((s,j)=>s+[4,2,2][j],0),buttons=$('.options').children
+for(let j=0;j<3;j++)buttons[j].setAttribute('aria-pressed',plan.includes(j))
+buttons[3].disabled=sum!==6||plan.includes(2);buttons[3].textContent=sum+' / 6  •  Launch →';buttons[3].className='go'
+msg.textContent=sum>6?'Over forecast. Drop a story.':plan.includes(2)?'Badges can wait. Choose work that meets the Sprint Goal.':'Select both goal stories to launch.'
+}
+function launch(){
+startScore=score;startHp=hp;needed=[2,1];time=round===1&&!team?24:30;daily=false;x=60;y=135;items=[];shots=[];particles=[];cool=inv=next=pods=0;resume()
+}
+function resume(){mode='fly';panel.hidden=true;document.body.className='';status();mission()}
+function mission(){msg.textContent='Collect  '+names[round-1][0]+' × '+needed[0]+'  +  '+names[round-1][1]+' × '+needed[1]+'   /   Shoot rocks, fly into green pods.'}
+function toggle(){if(mode==='paused')resume();else if(mode==='fly'){menu('FLIGHT HOLD','Paused','Your Sprint clock is stopped.',[['▶ Resume',resume]]);mode='paused';status()}}
+pause.onclick=toggle;$('#reset').onclick=reset
+onkeydown=e=>{if(e.key.toLowerCase()==='p'&&!e.repeat)toggle();if(mode==='fly'&&['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','Space','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();keys.add(e.code)}}
+onkeyup=e=>keys.delete(e.code);onblur=()=>{if(mode==='fly')toggle()}
+function aim(e){let r=canvas.getBoundingClientRect();target=[(e.clientX-r.left)*480/r.width,(e.clientY-r.top)*270/r.height]}
+canvas.onpointerdown=e=>{if(mode==='fly'){canvas.setPointerCapture(e.pointerId);aim(e)}}
+canvas.onpointermove=e=>{if(target)aim(e)};canvas.onlostpointercapture=()=>target=null
+function burst(o,color){for(let i=0;i<12;i++)particles.push({...o,vx:Math.random()*100-50,vy:Math.random()*100-50,life:.4,color})}
+function update(d){
+time-=d;cool-=d;inv-=d;next-=d;pods-=d
+let held=(a,b)=>+(keys.has(a)||keys.has(b)),limit=(n,m)=>Math.max(-m,Math.min(n,m))
+x+=target?limit(target[0]-x,185*d):(held('ArrowRight','KeyD')-held('ArrowLeft','KeyA'))*165*d
+y+=target?limit(target[1]-y,185*d):(held('ArrowDown','KeyS')-held('ArrowUp','KeyW'))*165*d
+x=Math.max(16,Math.min(455,x));y=Math.max(15,Math.min(235,y))
+if((target||keys.has('Space'))&&cool<=0){shots.push({x:x+10,y});cool=.18}
+if(next<=0){items.push({x:495,y:20+Math.random()*210,v:75+Math.random()*45+round*12,k:-1});next=round===1?.95:.66}
+if(pods<=0){let k=needed[0]&&needed[1]?items.some(o=>o.k===0)?1:0:needed[0]?0:1;items.push({x:495,y:30+Math.random()*185,v:84,k});pods=upgrade==='test'?1.4:2.2}
+for(let s of shots)s.x+=330*d
+for(let o of items){
+o.x-=o.v*d
+let hit=o.k<0&&shots.find(s=>Math.hypot(s.x-o.x,s.y-o.y)<14)
+if(hit){hit.x=600;score+=10;burst(o,gold);o.x=-100;continue}
+if(Math.hypot(o.x-x,o.y-y)<19){
+if(o.k<0){if(inv<=0){hp--;inv=1.6;burst(o,pink)}}
+else if(needed[o.k]){needed[o.k]--;score+=100;burst(o,mint);mission()}
+o.x=-100
+}}
+items=items.filter(o=>o.x>-20&&(o.k<0||needed[o.k]));shots=shots.filter(s=>s.x<485)
+particles=particles.filter(p=>(p.life-=d)>0);for(let p of particles){p.x+=p.vx*d;p.y+=p.vy*d}
+status()
+if(hp<=0||time<=0)return menu('RETRY / SPRINT '+round,'Flight lost',hp?'Time ran out. Intercept the labeled pods before they drift past.':'Hull damaged. Hold Space or drag to clear rocks in your path.',[['Retry Sprint',()=>{score=startScore;hp=startHp;launch()}]])
+if(!needed[0]&&!needed[1]){score+=Math.ceil(time)*5;return review()}
+if(round===1&&!daily&&needed[0]+needed[1]===2){daily=true;menu('DAILY SCRUM / CLOCK STOPPED','Signal jam','The team spots a transmission blocker. Adapt the plan while keeping the map goal.',[['Pair up to clear the jam • clear rocks',()=>{items=items.filter(o=>o.k>=0);inv=4;resume()}],['Reroute the data • next pod arrives now',()=>{pods=0;resume()}]])}
+}
+function review(){
+if(round===1)menu('SPRINT REVIEW / +100 PER POD','Map online','A pilot tests the map. “I can see the crew, but how will I know they’re safe?” Bring live pickup confirmation into Sprint 2.',[['Start retrospective',retro]])
+else menu('FINAL REVIEW / '+score+' POINTS','Crew safe!','The pilot confirmed pickup on the live feed. You delivered a map, adapted to feedback and tested a process change. '+(team?'Early coordination protected your flight time.':'Next time, agree on sample data to gain six seconds.'),[['↻ Play again',reset]])
+}
+function retro(){menu('RETROSPECTIVE','Tune the team','Pick a process experiment for Sprint 2. Which problem slowed you down most?',[['Test handoffs earlier • faster pods',()=>second('test')],['Pair on safety checks • extra shield',()=>second('shield')]])}
+function second(u){upgrade=u;round=2;hp=Math.min(3,hp+1)+(u==='shield'?1:0);planning()}
+function draw(t){
+sky(t)
+if(mode==='menu'){ship(362,198+Math.sin(t*2)*6,3,t);return}
+for(let o of items){
+if(o.k<0){circle(o.x,o.y,12,'#ff9879');circle(o.x-1,o.y-1,10,'#934d70');circle(o.x-4,o.y-3,4,'#522f57');circle(o.x+4,o.y+3,3,'#522f57')}
+else{box(o.x-10,o.y-10,20,20,mint);box(o.x-8,o.y-8,16,16,'#124359');label('+',o.x,o.y+4,mint);box(o.x-21,o.y-23,42,12,'#071324');label(names[round-1][o.k],o.x,o.y-14,mint)}
+}
+for(let s of shots)box(s.x,s.y-1,8,3,gold)
+for(let p of particles)box(p.x,p.y,3,3,p.color)
+if(inv>0)circle(x,y,17,'#63ffda55')
+ship(x,y,1,t)
+}
+let last=0
+function frame(ms){let d=Math.min(.05,(ms-last)/1000);last=ms;if(mode==='fly')update(d);draw(ms/1000);requestAnimationFrame(frame)}
+reset();requestAnimationFrame(frame)
 </script></html>
+
+

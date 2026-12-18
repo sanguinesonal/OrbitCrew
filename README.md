@@ -1,13 +1,11 @@
-# Orbit Crew
+# Orbit Crew — Rescue Run
 
-A three-minute, single-player Agile learning game about building a lunar rescue app.
+[Play the arcade game](https://sanguinesonal.github.io/OrbitCrew/) or open index.html offline.
 
-Open index.html in a browser. Everything runs locally without installation or a server.
+Move with arrow keys or WASD. Hold Space to fire. On a touchscreen or with a mouse, drag to fly and fire. Press P to pause.
 
-## Gameplay
+Collect two pods for the four-point story and one for the two-point story in each Sprint. Each pod gives 100 points, each asteroid 10, and each remaining second 5. Retry a failed Sprint without losing the previous one.
 
-Coordinate a dependency during PI Planning, select stories within a Sprint forecast, and respond to events during the Daily Scrum, Sprint Review and Retrospective. Each round awards one star and explains the decision.
+The game simplifies PI Planning, Sprint Planning, Daily Scrum, Review and Retrospective for practice. The point limits and power-ups are fictional game rules.
 
-## Development
-
-The interface, artwork and game logic live in index.html. Run the scoring smoke test with Node.js using `node smoke.cjs`. The test simulates controls without launching a browser.
+Run node smoke.cjs for simulated flight and scoring checks.
